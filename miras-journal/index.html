@@ -5,9 +5,9 @@
 	<meta charset="UTF-8">
 	<meta id="vp" name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Mira's Journal</title>
-	<link rel="stylesheet" href="/styles.css">
-	<script src="https://kit.fontawesome.com/bcdd885ad8.js" crossorigin="anonymous"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<link rel="stylesheet" href="/common.css">
+	<link rel="stylesheet" href="miras-journal.css">
+	<link href="/lib/fontawesome/css/all.min.css" rel="stylesheet">
 	<meta name="viewport" content="width=device-width">
 	<link rel="icon" type="image/x-icon" href="/media/MJ/icon.png">
 	<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
@@ -21,85 +21,53 @@
 	<meta content="#fdaa7b" data-react-helmet="true" name="theme-color" />
 </head>
 
-<body style="background-color: #2c2929;">
+<body>
 
+	<nav id="header">
+		<div id="header-cont">
+			<a href="/" class="home-button" onclick="homeButton(); return false;">
+				<img src="/media/Stamps/stamp.png" alt="Home button">
+			</a>
 
-	<div class="header-cont">
-		<button class="home-button" style="background-color: #fdaa7b;" onclick="homeButton();">
-		</button>
-		<img src="/media/MJ/logo.png" class="MJ-logo-header">
+			<a href="#about" class="mj-logo-link"
+				onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
+				<img src="/media/MJ/logo.png" class="MJ-logo-header" alt="Mira's Journal logo">
+			</a>
+
+		</div>
+	</nav>
+
+	<div class="mj-logo-space" aria-hidden="true"></div>
+
+	<div class="action-buttons">
+		<a href="https://store.steampowered.com/app/4059970/Miras_Journal/" class="button"
+			style="background-color: #295381;"><i class="fa-brands fa-steam"></i>
+			Wishlist on Steam
+		</a>
+
+		<a href="http://codeberg.org/RaiDev/Miras-Journal" target="_blank"
+			style="background-color: #2b2b2b; color: white" class="button">
+			<i class="fa-brands fa-codeberg"></i> Source Code
+		</a>
 	</div>
 
-
-
-	<div class="header header-mj">
-		<div class="MJ-sect-list hide-smaller">
-			<button class="MJ-sect-button about" onclick="tab_press('#about');">
+	<main class="MJ-tab-container">
+		<div class="MJ-sect-list" id="MJ-sect-list">
+			<button class="MJ-sect-button about" onclick="tabPress('#about');">
 				About</button>
-			<button class="MJ-sect-button screenshots" onclick="tab_press('#screenshots');">
+			<button class="MJ-sect-button screenshots" onclick="tabPress('#screenshots');">
 				Screenshots</button>
-			<button class="MJ-sect-button characters" onclick="tab_press('#characters');">
+			<button class="MJ-sect-button characters" onclick="tabPress('#characters');">
 				Characters</button>
-			<button class="MJ-sect-button how-it-started" onclick="tab_press('#how-it-started');">
+			<button class="MJ-sect-button how-it-started" onclick="tabPress('#how-it-started');">
 				How it started</button>
-			<!-- <button class="MJ-sect-button how-its-going" onclick="tab_press('#how-its-going');">
-          How it's going</button> -->
-			<button class="MJ-sect-button playtest" onclick="tab_press('#playtest');">
+			<button class="MJ-sect-button playtest" onclick="tabPress('#playtest');">
 				Playtest</button>
-			<button class="MJ-sect-button FAQ" onclick="tab_press('#FAQ');">
+			<button class="MJ-sect-button FAQ" onclick="tabPress('#FAQ');">
 				FAQ</button>
 		</div>
-		<div class="header-corner" style="border-color: #403939"></div>
-	</div>
-
-	<div class="topnav">
-		<a class="icon MJ-sect-button section-button" onclick="toggle_menu()">
-			<i class="fa fa-bars">
-				<h class="section-text">Sections</h>
-			</i>
-		</a>
-		<div id="myLinks">
-			<div class="MJ-sect-list">
-				<button class="MJ-sect-button about" onclick="tab_press('#about');">
-					About</button>
-				<button class="MJ-sect-button screenshots" onclick="tab_press('#screenshots');">
-					Screenshots</button>
-				<button class="MJ-sect-button characters" onclick="tab_press('#characters');">
-					Characters</button>
-				<button class="MJ-sect-button how-it-started" onclick="tab_press('#how-it-started');">
-					How it started</button>
-				<button class="MJ-sect-button playtest" onclick="tab_press('#playtest');">
-					Playtest</button>
-				<!-- <button class="MJ-sect-button how-its-going" onclick="tab_press('#how-its-going');">
-          How it's going</button> -->
-				<button class="MJ-sect-button FAQ" onclick="tab_press('#FAQ');">
-					FAQ</button>
-			</div>
-		</div>
-	</div>
-
-	<div class="MJ-tab-container">
-		<br><br>
-		<div id="about" class="MJ-tab">
-			<img src="/media/Artwork/mj keyart idea.avif" class="mj-background">
-			<!-- <img src="/media/Artwork/mj keyart idea.avif" class="mj-behind-background"> -->
-			<img src="/media/MJ/logo_solid.png" class="mj-main-logo">
-			<div style="column-gap: 24px; top: 500px; position: fixed;">
-				<a href="https://store.steampowered.com/app/4059970/Miras_Journal/"><button
-						style="font-size: 34px; height: 64px; color: white; background-color: #295381;"><i
-							class="fab fa-steam"></i> Wishlist on Steam</button></a>
-			</div>
-			<div style="column-gap: 24px; top: 574px; position: fixed;">
-				<button class="MJ-sect-button"
-					style="font-size: 38px; color: white; background-color: #fdaa7b; outline-color: #fdaa7b;"
-					onclick="tab_press('#playtest');">Playtest</button>
-				<!--<a href="https://discord.gg/38j6uKXFu6" target="_blank"><button class="MJ-sect-button"
-						style="font-size: 38px;">Discord</button></a>-->
-				<a href="http://www.github.com/IrisHormoviti/Miras-Journal" target="_blank"><button
-						class="MJ-sect-button" style="font-size: 38px;">Github</button></a>
-			</div>
-			<div
-				style="top: 575px; background-color: #2b2b2b; color: white; position: relative; padding: 24px; border-radius: 24px; border-color: #FEFEFE; border-width: 6px; border-style:solid;">
+		<section data-tab="about" class="MJ-tab">
+			<div>
 				<h1>About this game</h1>
 				<p>
 					This is a game I've been working on as a side-project for a while.
@@ -118,7 +86,7 @@
 				<img src="/media/MJ/AboutScreenshot4.png" alt="The main menu"
 					style=" width: 48%; max-width: 500px; object-fit: scale-down;" class="clickable-image"
 					onclick="show_image(this);"><br>
-				<button class="MJ-sect-button" onclick="tab_press('#screenshots');">More screenshots</button><br><br>
+				<button class="MJ-sect-button" onclick="tabPress('#screenshots');">More screenshots</button><br><br>
 				<h2>Story</h2>
 				<p>
 					A young wolf girl named Mira Levenor who finds herself in a strange realm in ruins, with a few
@@ -134,15 +102,9 @@
 				<br>There's a build available to test above.
 				</p>
 				<br>
-				<a class="icon MJ-sect-button section-button" onclick="window.scrollTo(0,0); toggle_menu()"
-					style="position: relative;">
-					<i class="fa fa-bars">
-						<h class="section-text">Navigate to another section</h>
-					</i>
-				</a>
 			</div>
-		</div>
-		<div id="how-it-started" class="MJ-tab">
+		</section>
+		<section data-tab="how-it-started" class="MJ-tab">
 			<h2>My history with game development</h2>
 			<p>
 				I first started making games as a kid with scratch. I never made anything major though, my most notable
@@ -259,8 +221,8 @@
 				RPG Maker, but it's honestly more fun this way.<br><br>
 				And that brings us to the present, thanks for reading!
 			</p>
-		</div>
-		<div id="characters" class="MJ-tab">
+		</section>
+		<section data-tab="characters" class="MJ-tab">
 			<a href="/oc#mira" onclick="show_character('mira'); return false;" title="Mira Levenor">
 				<img class="profile-raicon clickable-profile-raicon" src="/media/Raicons/Mira.png"></a>
 			<a href="/oc#alcine" onclick="show_character('alcine'); return false;" title="Alcine">
@@ -274,8 +236,8 @@
 			<a href="/oc#erinn" onclick="show_character('erinn'); return false;" title="Erinn">
 				<img class="profile-raicon clickable-profile-raicon" src="/media/Raicons/Erinn.png"></a>
 			<p style="font-size: 24px; text-align: left; color: #aca6b1;">Click on a character to learn more!</p>
-		</div>
-		<div id="screenshots" class="MJ-tab">
+		</section>
+		<section data-tab="screenshots" class="MJ-tab">
 			<img src="/media/MJ/AboutScreenshot1.png" alt="Party menu" class="clickable-image mj-screenshot"
 				onclick="show_image(this);">
 			<img src="/media/MJ/AboutScreenshot2.png" alt="Battle screen" class="clickable-image mj-screenshot"
@@ -309,16 +271,16 @@
 			<img src="/media/MJ/scr12.png" alt="Items menu in the overworld" class="clickable-image mj-screenshot"
 				onclick="show_image(this);">
 
-		</div>
-		<div id="playtest" class="MJ-tab">
+		</section>
+		<section data-tab="playtest" class="MJ-tab">
 			<h2>Playtest</h2>
 			If you want to try the game in it's current unfinished state, you can <a style="color: #fdaa7b;"
 				href="https://github.com/IrisHormoviti/Miras-Journal/releases" target="_blank">download the latest build
 				from here</a> (under assets).<br><br>
 			If you play it, please provide feedback on <a style="color: #fdaa7b;" href="https://discord.raidev.eu"
 				target="_blank">my Discord server</a>.
-		</div>
-		<div id="FAQ" class="MJ-tab">
+		</section>
+		<section data-tab="FAQ" class="MJ-tab">
 			<h2>When will this be released?</h2>
 			<p>I honestly have no idea. Game development is very complicated and I'm currently doing this myself
 				entirely as a hobby. It'll probably take years.<br>
@@ -351,86 +313,96 @@
 				I would definitely need someone to make music as I'm completly clueless in that area.<br>
 				However I want to have a playable demo first so be sure the concept of the game works as I see it.
 			</p>
-		</div>
-	</div>
+		</section>
+	</main>
 </body>
 <script>
-	function toggle_menu(state = null) {
-		let x = document.getElementById("myLinks");
-		let btn = document.getElementsByClassName("section-button")[0];
-		if (state == null) state = x.style.display != "block";
-		if (state) {
-			x.style.display = "block";
-			btn.className = "icon MJ-sect-button section-button MJ-active-tab section-button-on";
-		} else {
-			x.style.display = "none";
-			btn.className = "icon MJ-sect-button section-button";
-		}
+	history.scrollRestoration = "manual";
+
+	function tabPress(section) {
+		history.pushState(null, "", section);
+		selectTab(true, section);
 	}
 
-	function tab_press(section) {
-		toggle_menu(false);
-		window.location.href = section;
-		select_tab();
-	}
-
-	window.onload = init();
+	init();
 
 	function init() {
-		console.log("boop");
-		if (window.location.hash.substring(1) == "") {
-			tab_press("#about");
-		}
-		document.getElementsByClassName("." + window.location.hash.substring(1)).disabled = true;
-		select_tab();
+		selectTab();
 	}
 
-	function select_tab() {
-		window.scrollTo(0, 0)
+	function selectTab(scrollToTabList = false, hash = window.location.hash) {
+		const requestedTab = hash.substring(1) || "about";
+		const tabElement = Array.from(document.querySelectorAll('.MJ-tab')).find(function (tab) {
+			return tab.dataset.tab === requestedTab;
+		}) || document.querySelector('.MJ-tab[data-tab="about"]');
+		const activeTab = tabElement.dataset.tab;
+
+		document.querySelectorAll('.MJ-tab').forEach(function (tab) {
+			tab.classList.toggle('MJ-tab-active', tab === tabElement);
+		});
+
 		document.querySelectorAll('.MJ-sect-button').forEach(function (button) {
-			button.className = button.className.replace(" MJ-active-tab", "");
-		});
-		document.querySelectorAll('.' + window.location.hash.substring(1)).forEach(function (button) {
-			button.className += " MJ-active-tab";
+			button.classList.toggle('MJ-active-tab', button.classList.contains(activeTab));
 		});
 
-		function setWidth() {
-			let mvp = document.getElementById('vp');
-			if (screen.width < 440) {
-				mvp.setAttribute('content', 'width=440px');
-				console.log("mobile mode");
-			} else {
-				mvp.setAttribute('content', 'width=device-width');
-				console.log("swakrop mode");
-			}
-			window.scrollTo(0, 0)
-		};
-
-		window.addEventListener("load", setWidth());
+		if (scrollToTabList && window.location.hash != "") {
+			document.getElementById('MJ-sect-list').scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
 	}
+
+	window.addEventListener("popstate", function () {
+		selectTab(true);
+	});
+
+	const heroLogoSpace = document.querySelector(".mj-logo-space");
+	const headerLogo = document.querySelector(".MJ-logo-header");
+	const logoTransitionDistance = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mj-logo-transition-distance"));
+
+	function updateHeaderTint() {
+		const currentTransform = headerLogo.style.transform;
+		headerLogo.style.transform = "none";
+		const hero = heroLogoSpace.getBoundingClientRect();
+		const header = headerLogo.getBoundingClientRect();
+		if (!header.height) {
+			headerLogo.style.transform = currentTransform;
+			return;
+		}
+		const progress = Math.min(window.scrollY / logoTransitionDistance, 1);
+		const remaining = 1 - progress;
+		const scale = 1 + (hero.height / header.height - 1) * remaining;
+		const offsetX = (hero.left - header.left) * remaining;
+		const offsetY = (hero.top - header.top) * remaining;
+		headerLogo.style.visibility = "visible";
+		document.documentElement.style.setProperty("--mj-scroll-progress", progress);
+		headerLogo.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
+	}
+
+	let resizeTimer;
+	let scrollTimer;
+	function updateAfterResize() {
+		updateHeaderTint();
+		clearTimeout(resizeTimer);
+		resizeTimer = setTimeout(updateHeaderTint, 350);
+	}
+
+	function updateAfterScroll() {
+		updateHeaderTint();
+		clearTimeout(scrollTimer);
+		scrollTimer = setTimeout(updateHeaderTint, 100);
+	}
+
+	window.addEventListener("load", updateHeaderTint, { once: true });
+	window.addEventListener("resize", updateAfterResize);
+	window.addEventListener("scroll", updateAfterScroll, { passive: true });
+	updateHeaderTint();
 </script>
 <script src="/lib/image-popup.js"></script>
+<script src="/lib/subpage-common.js"></script>
 <script>
 	function show_character(str) {
 		homeButton("/oc#" + str);
 	}
 
-	function homeButton(to = "/") {
-		document.getElementsByClassName("header-cont")[0].classList.add("fade-down-class");
-		document.getElementsByClassName("topnav")[0].classList.add("fade-down-class");
-		document.getElementsByClassName("MJ-sect-list")[0].classList.add("faded");
-		document.getElementsByClassName("header")[0].style.transform = "unset";
-		document.getElementsByClassName("header")[0].style.animation = "headerUnloadMJ ease-in 3s";
-		setTimeout(function () {
-			window.location.href = to;
-		}, 200);
-	}
-
-	window.addEventListener("pageshow", function (event) {
-		if (performance.navigation.type == 2) {
-			location.reload();
-		}
-	});
 </script>
 
 </html>

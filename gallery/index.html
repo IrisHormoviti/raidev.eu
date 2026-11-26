@@ -6,10 +6,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Iris' Art Gallery</title>
 	<meta name="description" content="A very cool gallery.">
-	<link rel="stylesheet" href="/styles.css">
+	<link rel="stylesheet" href="/common.css">
+	<link rel="stylesheet" href="gallery.css">
 	<link href="/lib/fontawesome/css/all.min.css" rel="stylesheet">
-	<!-- <script src="/lib/jquery-3.7.1.min.js"></script> -->
-	<!-- <script src="/lib/masonry.pkgd.min.js"></script> -->
 	<script src="/lib/include-html.js"></script>
 	<script src="/lib/imagesloaded.pkgd.min.js"></script>
 	<meta id="vp" name="viewport">
@@ -27,22 +26,23 @@
 
 	<!-- <div include-html="/social-links.html" class="hide-mobile"></div> -->
 
-	<div class="header-cont">
-		<button class="home-button" onclick="homeButton();">
-		</button>
-		<h1 style="display: inline; margin-left: 82px ;">Art Gallery</h1>
+	<nav id="header">
+		<div id="header-cont">
+			<a href="/" class="home-button" onclick="homeButton(); return false;">
+				<img src="/media/Stamps/stamp.png" alt="Home button">
+			</a>
+			<h1>Art Gallery</h1>
+		</div>
+	</nav>
+
+	<div style="display: flex; margin: 24px; align-items: center;">
+		<button class=" tag-expand-button" onclick="tag_expand();"><i class="fa-solid fa-chevron-down"></i>
+			Tags</a></button>
+		<h1 class="gallery-tag-title">Featured</h1>
 	</div>
 
-	<div class="header">
-		<div class="header-corner"></div>
-	</div>
-
-	<button class="tag-expand-button" onclick="tag_expand();"><i class="fa-solid fa-chevron-down"></i> Tags</a></button>
-	<h1 class="gallery-tag-title">All artwork</h1>
 	<div id="tag-container">
-		<!-- &emsp; &emsp; &emsp; -->
-		<button onclick="window.location.href='/gallery/#'" class="tag-button"><img class='tag-icon'>Finished
-			Work</button>
+		<button onclick="window.location.href='/gallery/#'" class="tag-button"><img class='tag-icon'>Featured</button>
 	</div>
 
 	<h2 class="gallery-loader">Loading images... <br><br>This might take a bit.</h2>
@@ -53,15 +53,6 @@
 
 </html>
 <script>
-	function homeButton() {
-		document.getElementsByClassName("header-cont")[0].classList.add("fade-down-class");
-		document.getElementsByClassName("header")[0].style.transform = "unset";
-		document.getElementsByClassName("header")[0].style.animation = "headerUnload ease-in 3s";
-		setTimeout(function () {
-			window.location.href = '/';
-		}, 200);
-	}
-
 	function tag_expand() {
 		const container = document.getElementById("tag-container");
 		const gallery = document.getElementsByClassName("gallery-container")[0];
@@ -87,17 +78,4 @@
 <script type="text/javascript" src="/lib/handle-slinks.js"></script>
 <script type="text/javascript" src="/lib/gallery-fetch.js"></script>
 <script type="text/javascript" src="/lib/image-popup.js"></script>
-<script>
-	function setWidth() {
-		const mvp = document.getElementById('vp');
-		if (window.innerWidth < 500) {
-			mvp.setAttribute('content', 'width=500px');
-			console.log("mobile mode");
-		} else {
-			mvp.setAttribute('content', 'width=device-width');
-			console.log("swakrop mode");
-		}
-	};
-
-	window.addEventListener("load", setWidth());
-</script>
+<script type="text/javascript" src="/lib/subpage-common.js"></script>
