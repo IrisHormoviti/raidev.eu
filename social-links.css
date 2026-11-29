@@ -1,11 +1,16 @@
+:root {
+	--slink-width: min(396px, calc(100vw - 24px));
+}
+
 #social-links {
+	box-sizing: border-box;
 	list-style-type: none;
 	padding: 0;
 	white-space: nowrap;
 	display: flex;
 	background-color: #252327;
 	border-radius: 42px;
-	width: fit-content;
+	width: var(--slink-width);
 	transition: all 0.3s;
 	text-decoration: none;
 	margin-bottom: 0;
@@ -85,7 +90,8 @@
 	background-color: #3d2e43;
 	border-radius: 42px;
 
-	width: 396px;
+	box-sizing: border-box;
+	width: var(--slink-width);
 	max-width: 100vw;
 
 	opacity: 0;
@@ -105,6 +111,13 @@
 	overflow: scroll;
 	scrollbar-width: none;
 	opacity: 1;
+}
+
+.all-links {
+	width: fit-content;
+	font-size: 24px;
+	padding-right: 12px;
+	padding-left: 12px;
 }
 
 @keyframes open-drop {

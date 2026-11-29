@@ -196,7 +196,24 @@ button:active,
 #header {
 	background-color: #252327;
 	--header-corner-color: #252327;
+	--header-title-size: 64px;
+	--header-title-size-compact: 42px;
 	height: 140px;
+
+	@media (max-width: 908px) {
+		--header-title-size: 56px;
+		--header-title-size-compact: 36px;
+	}
+
+	@media (max-width: 600px) {
+		--header-title-size: 48px;
+		--header-title-size-compact: 32px;
+	}
+
+	@media (max-width: 450px) {
+		--header-title-size: 32px;
+		--header-title-size-compact: 24px;
+	}
 
 	position: sticky;
 	z-index: 3;
@@ -254,7 +271,7 @@ button:active,
 
 	h1 {
 		transition: none;
-		font-size: 64px;
+		font-size: var(--header-title-size);
 		margin: 0;
 		margin-right: 24px;
 		vertical-align: middle;
@@ -285,6 +302,10 @@ button:active,
 	&:active {
 		scale: 90%;
 		transform: rotate(-3deg);
+	}
+
+	@media (max-width: 500px) {
+		margin: 12px;
 	}
 }
 
