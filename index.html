@@ -3,7 +3,7 @@
 
 <head>
 	<meta charset="UTF-8">
-	<meta id="vp" name="viewport">
+	<meta id="vp" name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Iris' fancy website</title>
 	<meta
 		content="If you read this it means someone shared the website. Anyways this is RaiDev's personal website which is pretty cool and you should totally click on."
@@ -639,15 +639,17 @@
 
 	cards.forEach((card) => observer.observe(card));
 
+	window.addEventListener("load", setWidth);
+	window.addEventListener("DOMContentLoaded", setWidth);
 	function setWidth() {
-		const exited = false;
 		const mvp = document.getElementById('vp');
-		if (window.innerWidth < 525) {
-			mvp.setAttribute('content', 'width=525px');
-			console.log("mobile mode");
+		const width = window.innerWidth
+		if (width <= 420) {
+			mvp.setAttribute('content', 'width=420px');
+			console.log("mobile mode ", width);
 		} else {
 			mvp.setAttribute('content', 'width=device-width');
-			console.log("swakrop mode");
+			console.log("swakrop mode", width);
 		}
 	}
 
@@ -661,7 +663,6 @@
 		navigator.clipboard.writeText(copyText.value);
 	}
 
-	window.addEventListener("load", setWidth());
 
 	window.addEventListener("load", function () {
 		setTimeout(function () {
