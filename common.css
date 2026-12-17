@@ -220,11 +220,13 @@ button:active,
 	width: 100%;
 	left: 0;
 	top: 0;
+	isolation: isolate;
 
 	animation-timing-function: cubic-bezier(0.31, 0.38, 0.51, 1);
 	animation-duration: 0.5s;
 	animation-fill-mode: forwards;
 	max-height: 20vh;
+	overflow-x: clip;
 }
 
 @keyframes loadFromHeader {
@@ -316,6 +318,7 @@ button:active,
 	top: calc(100% - 24px);
 	width: 64px;
 	height: 64px;
+	overflow: hidden;
 	pointer-events: none;
 	z-index: -1;
 }
